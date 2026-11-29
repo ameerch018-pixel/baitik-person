@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="البتيك بيرسون — منصة توعوية عربية لبناء إنسان واعٍ، متوازن، وقادر على التغيير.">
+  <title>البتيك بيرسون | منصة التوعية والتطوير الذاتي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* ============================================================
+   البتيك بيرسون — موقع توعوي احترافي
+   ============================================================ */
+:root{
+  --bg:#0b1220;
+  --bg-2:#0f1a2c;
+  --surface:#121f33;
+  --surface-2:#17263d;
+  --line:rgba(180,205,240,.12);
+  --text:#eef4ff;
+  --muted:#9aadc6;
+  --primary:#40e0c4;
+  --primary-2:#4aa8ff;
+  --amber:#ffc46b;
+  --shadow:0 22px 60px rgba(0,0,0,.28);
+  --radius:20px;
+  --container:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Tajawal","Cairo",system-ui,-apple-system,sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(900px 520px at 88% -10%,rgba(74,168,255,.10),transparent 65%),
+             radial-gradient(780px 520px at 2% 20%,rgba(64,224,196,.07),transparent 60%);
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+.container{width:min(100% - 40px,var(--container));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,18,32,.78);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.brand{display:inline-flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{width:40px;height:40px;display:grid;place-items:center;color:var(--primary);
+  filter:drop-shadow(0 0 14px rgba(64,224,196,.4))}
+.brand-mark svg{width:100%;height:100%}
+.brand-text{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.brand-text b{color:var(--primary)}
+.main-nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500;color:var(--muted)}
+.main-nav a{transition:color .2s}
+.main-nav a:hover{color:var(--text)}
+.nav-cta{
+  padding:9px 20px;border-radius:999px;color:#06231f!important;font-weight:800!important;
+  background:linear-gradient(135deg,var(--primary),#8ef0d9);
+  box-shadow:0 8px 24px rgba(64,224,196,.2);
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(64,224,196,.3)}
+.menu-toggle{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);cursor:pointer;padding:10px}
+.menu-toggle span{display:block;height:2px;background:var(--text);border-radius:2px;margin:5px 0;transition:.2s}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 26px;border-radius:14px;font-weight:800;font-size:15px;border:1px solid transparent;
+  cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:2px solid var(--primary);outline-offset:3px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),#39c9ae);color:#05231e;
+  box-shadow:0 12px 30px rgba(64,224,196,.24)}
+.btn-primary:hover{box-shadow:0 18px 38px rgba(64,224,196,.34)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--primary);background:rgba(64,224,196,.07)}
+.btn-block{width:100%}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:88px 0 0}
+.hero-bg{position:absolute;inset:0;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35}
+.orb-1{width:420px;height:420px;background:#2d8cff;top:-120px;left:-80px}
+.orb-2{width:380px;height:380px;background:#20d6b4;bottom:20%;right:-100px;opacity:.22}
+.orb-3{width:260px;height:260px;background:#ffb75e;top:40%;left:45%;opacity:.12}
+.grid-lines{position:absolute;inset:0;opacity:.22;
+  background-image:linear-gradient(rgba(160,190,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(160,190,230,.07) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:linear-gradient(to bottom,#000,transparent 82%)}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;gap:60px;align-items:center;padding-bottom:80px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;
+  background:rgba(64,224,196,.09);border:1px solid rgba(64,224,196,.22);color:var(--primary);
+  font-size:13px;font-weight:700;margin-bottom:22px}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 5px rgba(64,224,196,.14);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(64,224,196,0)}}
+.hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1.18;margin:0 0 22px;font-weight:900;letter-spacing:-.025em}
+.gradient-text{background:linear-gradient(100deg,var(--primary),var(--primary-2) 70%,#b98cff);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:560px;color:var(--muted);font-size:17px;margin:0 0 30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-trust{display:flex;align-items:center;gap:14px;margin-top:34px}
+.avatars{display:flex}
+.avatars span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;
+  border:2px solid var(--bg);margin-right:-9px;background:linear-gradient(135deg,#3c5c8a,#243b5c);color:#dce9ff}
+.avatars span:nth-child(2){background:linear-gradient(135deg,#2f8f83,#1a5a55)}
+.avatars span:nth-child(3){background:linear-gradient(135deg,#8a6a3c,#5a4423)}
+.avatars span:nth-child(4){background:var(--surface-2);color:var(--primary)}
+.hero-trust p{margin:0;font-size:13px;color:var(--muted)}
+.hero-trust b{color:var(--text)}
+
+/* Hero visual */
+.hero-visual{position:relative;min-height:430px;display:grid;place-items:center}
+.visual-card{background:linear-gradient(160deg,rgba(28,44,68,.95),rgba(14,24,40,.95));
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.main-card{width:min(100%,360px);padding:26px;position:relative;z-index:2;transform:rotate(-2deg)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mini-logo{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(64,224,196,.14);color:var(--primary);font-weight:900}
+.card-tag{font-size:11px;color:var(--muted)}
+.progress-ring{width:180px;height:180px;margin:6px auto 20px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--primary) calc(var(--p)*1%),rgba(255,255,255,.07) 0);position:relative}
+.progress-ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--surface)}
+.ring-inner{position:relative;text-align:center}
+.ring-inner strong{display:block;font-size:38px;line-height:1;color:var(--text)}
+.ring-inner small{font-size:12px;color:var(--muted)}
+.mini-bars{display:grid;gap:9px}
+.mini-bars i{height:7px;border-radius:7px;background:linear-gradient(90deg,var(--primary),rgba(64,224,196,.12));width:var(--w)}
+.float-card{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;
+  font-size:13px;animation:float 5s ease-in-out infinite}
+.float-card b{display:block;font-size:13px}
+.float-card small{display:block;font-size:11px;color:var(--muted)}
+.f-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(64,224,196,.14);color:var(--primary)}
+.float-card.c1{top:36px;left:0;animation-delay:0s}
+.float-card.c2{bottom:70px;right:0;animation-delay:-1.6s}
+.float-card.c3{bottom:8px;left:20px;animation-delay:-3s}
+.float-card.c2 .f-icon{background:rgba(74,168,255,.15);color:var(--primary-2)}
+.float-card.c3 .f-icon{background:rgba(255,196,107,.15);color:var(--amber)}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* Stats strip */
+.stats-strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  padding:26px 0;border-top:1px solid var(--line)}
+.stat-item{text-align:center;border-left:1px solid var(--line)}
+.stat-item:last-child{border:0}
+.stat-item b{display:block;font-size:30px;font-weight:900;color:var(--primary);font-variant-numeric:tabular-nums}
+.stat-item span{font-size:13px;color:var(--muted)}
+
+/* ---------- Sections ---------- */
+.section{padding:110px 0}
+.section-head{max-width:700px;margin:0 auto 54px;text-align:center}
+.section-label{display:inline-block;color:var(--primary);font-weight:800;font-size:13px;margin-bottom:12px}
+.section-head h2,.about-copy h2,.faq-intro h2,.contact-copy h2,.newsletter h2{
+  font-size:clamp(29px,3.6vw,46px);line-height:1.3;margin:0 0 16px;font-weight:900;letter-spacing:-.02em}
+.section-head p,.about-copy>p,.faq-intro>p,.contact-copy>p,.newsletter>p{color:var(--muted);margin:0;font-size:16px}
+
+/* About */
+.about{background:linear-gradient(180deg,transparent,rgba(255,255,255,.015),transparent)}
+.about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:80px;align-items:center}
+.about-frame{position:relative;padding:24px;border-radius:28px;border:1px solid var(--line);
+  background:linear-gradient(150deg,rgba(64,224,196,.10),rgba(74,168,255,.05) 50%,rgba(20,30,48,.7))}
+.about-frame-inner{position:relative;min-height:390px;border-radius:20px;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,rgba(64,224,196,.16),transparent 55%),linear-gradient(160deg,#16243a,#0d1726)}
+.huge-mark{font-size:190px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(64,224,196,.4);
+  text-shadow:0 0 70px rgba(64,224,196,.2)}
+.frame-dots{position:absolute;bottom:22px;display:flex;gap:7px}
+.frame-dots i{width:7px;height:7px;border-radius:50%;background:var(--primary);opacity:.8}
+.frame-dots i:nth-child(2){opacity:.45}.frame-dots i:nth-child(3){opacity:.2}
+.about-badge{position:absolute;bottom:-22px;left:32px;padding:16px 22px;border-radius:16px;
+  background:var(--surface-2);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
+.about-badge b{display:block;font-size:22px;color:var(--primary)}
+.about-badge span{font-size:12px;color:var(--muted)}
+.about-copy>p{margin-bottom:16px}
+.check-list{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px}
+.check-list li{position:relative;padding-right:30px;color:#d5e2f2;font-size:15px}
+.check-list li::before{content:"✓";position:absolute;right:0;top:0;width:21px;height:21px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;color:var(--primary);background:rgba(64,224,196,.12)}
+.link-arrow{color:var(--primary);font-weight:800;display:inline-flex;gap:8px;align-items:center;transition:gap .2s}
+.link-arrow:hover{gap:14px}
+
+/* Pillars */
+.pillars{background:rgba(255,255,255,.015)}
+.cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pillar-card{position:relative;overflow:hidden;padding:30px 24px;border-radius:var(--radius);
+  background:linear-gradient(160deg,var(--surface),#0e192b);border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.pillar-card:hover{transform:translateY(-8px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);
+  box-shadow:0 22px 44px rgba(0,0,0,.3)}
+.pillar-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+  color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);margin-bottom:18px}
+.pillar-num{position:absolute;top:24px;left:24px;font-size:13px;color:var(--muted);opacity:.6}
+.pillar-card h3{font-size:20px;margin:0 0 10px}
+.pillar-card p{font-size:14px;color:var(--muted);margin:0}
+.card-line{position:absolute;bottom:0;right:0;height:3px;width:0;background:var(--accent);transition:width .35s}
+.pillar-card:hover .card-line{width:100%}
+
+/* Journey */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+.steps::before{content:"";position:absolute;top:34px;right:8%;left:8%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(64,224,196,.45),transparent)}
+.step{position:relative;text-align:center;padding:0 12px}
+.step-num{position:relative;z-index:1;width:68px;height:68px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;
+  font-size:24px;font-weight:900;color:var(--primary);background:var(--bg);border:1px solid rgba(64,224,196,.4);
+  box-shadow:0 0 0 8px rgba(64,224,196,.06)}
+.step h3{font-size:19px;margin:0 0 8px}
+.step p{font-size:14px;color:var(--muted);margin:0}
+
+/* Quote */
+.quote-section{padding:20px 0 90px}
+.quote-section blockquote{position:relative;margin:0;padding:54px 40px;text-align:center;border-radius:26px;
+  background:linear-gradient(120deg,rgba(64,224,196,.08),rgba(74,168,255,.07));border:1px solid var(--line)}
+.quote-mark{position:absolute;top:-8px;right:34px;font-size:80px;line-height:1;color:rgba(64,224,196,.25)}
+.quote-section p{font-size:clamp(20px,2.6vw,31px);font-weight:800;margin:0 0 16px;line-height:1.6}
+.quote-section cite{font-style:normal;color:var(--primary);font-size:14px}
+
+/* Articles */
+.articles{background:rgba(255,255,255,.015)}
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.article-card{border-radius:var(--radius);overflow:hidden;background:var(--surface);border:1px solid var(--line);
+  transition:transform .25s,border-color .25s}
+.article-card:hover{transform:translateY(-7px);border-color:rgba(64,224,196,.4)}
+.article-cover{height:160px;display:flex;align-items:center;justify-content:space-between;padding:22px;position:relative;overflow:hidden}
+.article-cover::after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.12);border-radius:50%;left:-60px;bottom:-140px}
+.article-cover span{font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.2)}
+.article-cover b{font-size:60px;opacity:.35}
+.c-blue{background:linear-gradient(135deg,#1c3a63,#2a6bb0)}
+.c-teal{background:linear-gradient(135deg,#12524f,#228f80)}
+.c-amber{background:linear-gradient(135deg,#5b3c18,#a9702c)}
+.article-body{padding:24px}
+.article-body small{color:var(--primary);font-size:12px}
+.article-body h3{font-size:19px;margin:9px 0 10px;line-height:1.5}
+.article-body p{color:var(--muted);font-size:14px;margin:0 0 18px}
+.article-body a{color:var(--text);font-size:14px;font-weight:800;border-bottom:1px solid rgba(64,224,196,.5);padding-bottom:3px}
+
+/* Newsletter */
+.newsletter{padding:70px 0;background:linear-gradient(120deg,#123d3a,#102744 60%,#152a49);border-block:1px solid var(--line)}
+.newsletter-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.newsletter h2{font-size:clamp(25px,3vw,36px);margin-bottom:10px}
+.newsletter-form{position:relative;display:flex;gap:10px;flex-wrap:wrap}
+.newsletter-form input{flex:1;min-width:200px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:var(--text);outline:none}
+.newsletter-form input::placeholder{color:#8ea3bd}
+.form-note{flex-basis:100%;min-height:20px;margin:0;font-size:13px;color:var(--primary)}
+.form-note.error{color:#ff9b8f}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.faq-intro p{margin-bottom:24px;max-width:380px}
+.faq-list{display:grid;gap:12px}
+.faq-item{padding:0 22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:border-color .2s}
+.faq-item[open]{border-color:rgba(64,224,196,.35)}
+.faq-item summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item .plus{position:relative;width:22px;height:22px;flex-shrink:0}
+.faq-item .plus::before,.faq-item .plus::after{content:"";position:absolute;background:var(--primary);border-radius:2px}
+.faq-item .plus::before{width:16px;height:2px;top:10px;right:3px}
+.faq-item .plus::after{width:2px;height:16px;top:3px;right:10px;transition:transform .2s}
+.faq-item[open] .plus::after{transform:rotate(90deg)}
+.faq-item p{margin:0;padding:0 0 18px;color:var(--muted);font-size:15px}
+
+/* Contact */
+.contact{background:rgba(255,255,255,.015)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+.contact-items{display:grid;gap:18px;margin-top:34px}
+.contact-items>div{display:flex;gap:14px;align-items:center}
+.contact-items>div>span{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  background:rgba(64,224,196,.1);color:var(--primary);font-size:18px}
+.contact-items small{display:block;color:var(--muted);font-size:12px}
+.contact-items b{font-size:15px}
+.contact-form{padding:32px;border-radius:24px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--surface),#0d1829);box-shadow:var(--shadow)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.field input,.field textarea{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--text);outline:none;resize:vertical;transition:border-color .2s}
+.field input:focus,.field textarea:focus{border-color:var(--primary)}
+.field input::placeholder,.field textarea::placeholder{color:#71859e}
+.field input.invalid,.field textarea.invalid{border-color:#ff8a7d}
+
+/* Footer */
+.site-footer{padding:70px 0 26px;border-top:1px solid var(--line);background:#080f1a}
+.footer-grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px;padding-bottom:44px}
+.footer-brand p{color:var(--muted);font-size:14px;max-width:300px;margin:18px 0 0}
+.footer-grid h4{font-size:15px;margin:6px 0 18px}
+.footer-grid>div:not(.footer-brand) a{display:block;color:var(--muted);font-size:14px;margin-bottom:11px;transition:color .2s}
+.footer-grid>div:not(.footer-brand) a:hover{color:var(--primary)}
+.footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line)}
+.footer-bottom p{margin:0;color:#71859e;font-size:13px}
+
+/* To top */
+.to-top{position:fixed;bottom:26px;left:26px;z-index:40;width:44px;height:44px;border-radius:14px;
+  border:1px solid rgba(64,224,196,.4);background:var(--surface);color:var(--primary);font-size:20px;
+  cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1050px){
+  .hero-inner{gap:30px}
+  .cards-grid,.steps{grid-template-columns:repeat(2,1fr)}
+  .steps::before{display:none}
+  .about-grid,.faq-grid,.contact-grid,.newsletter-inner{gap:40px}
+  .articles-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:820px){
+  .menu-toggle{display:block}
+  .main-nav{position:absolute;top:100%;right:0;left:0;flex-direction:column;align-items:stretch;gap:4px;
+    padding:16px 20px 22px;background:rgba(11,18,32,.98);border-bottom:1px solid var(--line);
+    transform:translateY(-10px);opacity:0;visibility:hidden;transition:.25s}
+  .main-nav.open{transform:none;opacity:1;visibility:visible}
+  .main-nav a{padding:10px 4px}
+  .nav-cta{text-align:center;margin-top:6px}
+  .hero{padding-top:60px}
+  .hero-inner{grid-template-columns:1fr;padding-bottom:50px}
+  .hero-visual{min-height:400px;order:2}
+  .float-card.c1{left:10px}
+  .float-card.c2{right:6px}
+  .about-grid,.faq-grid,.contact-grid,.newsletter-inner{grid-template-columns:1fr}
+  .about-visual{max-width:440px;margin-inline:auto;width:100%}
+  .section{padding:80px 0}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  .container{width:min(100% - 30px,var(--container))}
+  .hero h1{font-size:38px}
+  .lead{font-size:15px}
+  .hero-actions .btn{flex:1}
+  .stats-strip{grid-template-columns:repeat(2,1fr);gap:18px}
+  .stat-item:nth-child(2){border:0}
+  .stat-item b{font-size:26px}
+  .cards-grid,.steps,.articles-grid,.field-row{grid-template-columns:1fr}
+  .field-row{gap:0}
+  .about-frame-inner{min-height:300px}
+  .huge-mark{font-size:140px}
+  .contact-form{padding:22px}
+  .quote-section blockquote{padding:44px 22px}
+  .footer-grid{grid-template-columns:1fr}
+  .to-top{bottom:16px;left:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ================= Navbar ================= -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="البتيك بيرسون - الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 4 42 14v20L24 44 6 34V14L24 4Z" stroke="currentColor" stroke-width="2.4"/><path d="M24 13 34 19v10l-10 6-10-6V19l10-6Z" fill="currentColor" opacity=".85"/><circle cx="24" cy="24" r="3.2" fill="#0b1220"/></svg>
+        </span>
+        <span class="brand-text">البتيك <b>بيرسون</b></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+        <a href="#about">من نحن</a>
+        <a href="#pillars">المحاور</a>
+        <a href="#journey">الرحلة</a>
+        <a href="#articles">مقالات</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a class="nav-cta" href="#contact">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+        <span class="grid-lines"></span>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><span class="pulse-dot"></span> منصة توعوية · بمحتوى عربي</span>
+          <h1>كن الإنسان<br><span class="gradient-text">الذي تريد أن تكونه.</span></h1>
+          <p class="lead">البتيك بيرسون مساحة معرفية تساعدك على فهم ذاتك، وتطوير عاداتك، وبناء حياة متوازنة بخطوات بسيطة ومستدامة.</p>
+          <div class="hero-actions">
+            <a href="#journey" class="btn btn-primary">ابدأ رحلتك <span aria-hidden="true">←</span></a>
+            <a href="#about" class="btn btn-ghost">تعرّف علينا</a>
+          </div>
+          <div class="hero-trust">
+            <div class="avatars" aria-hidden="true"><span>ع</span><span>م</span><span>س</span><span>+</span></div>
+            <p><b>+١٢ ألف</b> قارئ يثق بمحتوانا</p>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="visual-card main-card">
+            <div class="card-top"><span class="mini-logo">ب</span><span class="card-tag">بطاقة الوعي</span></div>
+            <div class="progress-ring" style="--p:78">
+              <div class="ring-inner"><strong>٧٨٪</strong><small>نضج شخصي</small></div>
+            </div>
+            <div class="mini-bars"><i style="--w:90%"></i><i style="--w:65%"></i><i style="--w:80%"></i></div>
+          </div>
+          <div class="visual-card float-card c1"><span class="f-icon">✦</span><div><b>وعي ذاتي</b><small>ابدأ من الداخل</small></div></div>
+          <div class="visual-card float-card c2"><span class="f-icon">↗</span><div><b>تطور مستمر</b><small>كل يوم خطوة</small></div></div>
+          <div class="visual-card float-card c3"><span class="f-icon">♡</span><div><b>توازن حياة</b><small>صحة وراحة</small></div></div>
+        </div>
+      </div>
+
+      <div class="container stats-strip">
+        <div class="stat-item"><b data-count="12">٠</b><span>+ ألف قارئ</span></div>
+        <div class="stat-item"><b data-count="85">٠</b><span>+ مقال توعوي</span></div>
+        <div class="stat-item"><b data-count="40">٠</b><span>+ شريك مجتمعي</span></div>
+        <div class="stat-item"><b data-count="98">٠</b><span>٪ رضا المتابعين</span></div>
+      </div>
+    </section>
+
+    <!-- ================= About ================= -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="about-frame">
+            <div class="about-frame-inner">
+              <span class="huge-mark">ب</span>
+              <div class="frame-dots"><i></i><i></i><i></i></div>
+            </div>
+            <div class="about-badge"><b>٥ سنوات</b><span>خبرة في التوعية</span></div>
+          </div>
+        </div>
+        <div class="about-copy reveal">
+          <span class="section-label">◈ من نحن</span>
+          <h2>معرفة بسيطة。<br>أثر حقيقي.</h2>
+          <p>نؤمن أن التغيير لا يبدأ من قرارات كبيرة، بل من فهم صغير للذات. لذلك نقدّم محتوى توعوياً واضحاً، بعيداً عن التعقيد، يساعدك على اتخاذ خطوة عملية كل يوم.</p>
+          <p>فريقنا يجمع بين التربية وعلم النفس والإعلام الرقمي لنصنع محتوى موثوقاً وقريباً من واقع الشباب العربي.</p>
+          <ul class="check-list">
+            <li>محتوى مبسّط مدعوم بالمراجع</li>
+            <li>خطوات قابلة للتطبيق فوراً</li>
+            <li>لغة عربية واضحة وودودة</li>
+          </ul>
+          <a href="#articles" class="link-arrow">استكشف مقالاتنا <span>←</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Pillars ================= -->
+    <section class="section pillars" id="pillars">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">◈ محاورنا</span>
+          <h2>أربعة محاور تصنع <span class="gradient-text">إنساناً متوازناً</span></h2>
+          <p>منظومة متكاملة تغطي الجوانب التي تؤثر في نموك الشخصي، بخطوات عملية لا تحتاج إلى خبرة سابقة.</p>
+        </div>
+        <div class="cards-grid">
+          <article class="pillar-card reveal" style="--accent:#6ea8ff">
+            <span class="pillar-icon">◉</span>
+            <span class="pillar-num">٠١</span>
+            <h3>الوعي الذاتي</h3>
+            <p>افهم مشاعرك وقيمك ونقاط قوتك، وابنِ صورة أوضح عن نفسك تساعدك على القرار.</p>
+            <span class="card-line"></span>
+          </article>
+          <article class="pillar-card reveal" style="--accent:#2dd4bf">
+            <span class="pillar-icon">↗</span>
+            <span class="pillar-num">٠٢</span>
+            <h3>العادات الصحية</h3>
+            <p>ابنِ روتيناً بسيطاً يثبت مع الوقت، وبدّل العادات المستنزفة بأخرى تدعم أهدافك.</p>
+            <span class="card-line"></span>
+          </article>
+          <article class="pillar-card reveal" style="--accent:#fbbf24">
+            <span class="pillar-icon">✦</span>
+            <span class="pillar-num">٠٣</span>
+            <h3>التواصل الواعي</h3>
+            <p>تعلّم الإصغاء والتعبير بوضوح، وأدر علاقاتك بطريقة تحفظ احترامك واحترام الآخرين.</p>
+            <span class="card-line"></span>
+          </article>
+          <article class="pillar-card reveal" style="--accent:#f472b6">
+            <span class="pillar-icon">♡</span>
+            <span class="pillar-num">٠٤</span>
+            <h3>الصحة النفسية</h3>
+            <p>تعرّف على ضغوطك وتعامل معها بلطف، واعرف متى تطلب الدعم المناسب دون تردد.</p>
+            <span class="card-line"></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Journey ================= -->
+    <section class="section journey" id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">◈ كيف نعمل</span>
+          <h2>رحلتك في <span class="gradient-text">أربع خطوات</span></h2>
+          <p>مسار واضح يأخذك من الفهم إلى التطبيق، دون تعقيد ولا ضغط.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><span class="step-num">١</span><h3>اقرأ</h3><p>ابدأ بمقال قصير يشرح الفكرة بلغة بسيطة.</p></div>
+          <div class="step reveal"><span class="step-num">٢</span><h3>تأمّل</h3><p>طبّق سؤالاً أو تمريناً صغيراً على يومك.</p></div>
+          <div class="step reveal"><span class="step-num">٣</span><h3>طبّق</h3><p>اختر خطوة واحدة وجرّبها لمدة أسبوع.</p></div>
+          <div class="step reveal"><span class="step-num">٤</span><h3>شارك</h3><p>شارك تجربتك مع مجتمع يؤمن بالنمو معاً.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Quote ================= -->
+    <section class="quote-section">
+      <div class="container">
+        <blockquote class="reveal">
+          <span class="quote-mark">”</span>
+          <p>«التطوير ليس أن تصبح شخصاً آخر، بل أن تعود إلى نفسك بوعي أكبر.»</p>
+          <cite>— فريق البتيك بيرسون</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ================= Articles ================= -->
+    <section class="section articles" id="articles">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">◈ مكتبة المحتوى</span>
+          <h2>مقالات تقرأها <span class="gradient-text">وتطبّقها</span></h2>
+          <p>مختارات قصيرة من مكتبتنا التوعوية، مكتوبة بلغة قريبة وخطوات واضحة.</p>
+        </div>
+        <div class="articles-grid">
+          <article class="article-card reveal">
+            <div class="article-cover c-blue"><span>وعي ذاتي</span><b>◉</b></div>
+            <div class="article-body"><small>٦ دقائق قراءة</small><h3>كيف تفهم مشاعرك دون أن تحكم عليها؟</h3><p>خطوات بسيطة للتوقف والتأمل قبل ردّ الفعل.</p><a href="#contact">اقرأ المقال ←</a></div>
+          </article>
+          <article class="article-card reveal">
+            <div class="article-cover c-teal"><span>عادات</span><b>↗</b></div>
+            <div class="article-body"><small>٤ دقائق قراءة</small><h3>قاعدة الدقيقتين لتغيير روتينك</h3><p>ابدأ صغيراً، واستمرّ بثبات بدل الكمال.</p><a href="#contact">اقرأ المقال ←</a></div>
+          </article>
+          <article class="article-card reveal">
+            <div class="article-cover c-amber"><span>تواصل</span><b>✦</b></div>
+            <div class="article-body"><small>٨ دقائق قراءة</small><h3>الإصغاء مهارة تعلمها كل يوم</h3><p>أدوات عملية لتحسن علاقاتك بالآخرين.</p><a href="#contact">اقرأ المقال ←</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Newsletter ================= -->
+    <section class="newsletter">
+      <div class="container newsletter-inner reveal">
+        <div><span class="section-label">◈ نبشرك كل أسبوع</span><h2>رسالة واحدة، فكرة واحدة، تغيير بسيط.</h2><p>اشترك لتصلك أحدث المقالات والتمارين التوعوية.</p></div>
+        <form id="newsletterForm" class="newsletter-form" novalidate>
+          <label for="newsletterEmail" class="sr-only">بريدك الإلكتروني</label>
+          <input id="newsletterEmail" name="email" type="email" placeholder="بريدك الإلكتروني" required autocomplete="email">
+          <button class="btn btn-primary" type="submit">اشترك الآن</button>
+          <p class="form-note" id="newsletterNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section faq" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal">
+          <span class="section-label">◈ أسئلة متكررة</span>
+          <h2>عندك سؤال؟<br><span class="gradient-text">عندنا جواب.</span></h2>
+          <p>لم نجد ما تبحث عنه؟ تواصل معنا وسنرد عليك في أقرب وقت.</p>
+          <a class="link-arrow" href="#contact">اسألنا مباشرة <span>←</span></a>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item" open><summary>ما هو البتيك بيرسون؟<span class="plus"></span></summary><p>منصة توعوية عربية تقدّم محتوى مبسّطاً عن التطور الذاتي والصحة النفسية والعادات الصحية، بخطوات عملية قابلة للتطبيق.</p></details>
+          <details class="faq-item"><summary>هل المحتوى مجاني؟<span class="plus"></span></summary><p>نعم، جميع المقالات والتمارين الأساسية متاحة مجاناً، ونسعى لإبقاء المعرفة متاحة للجميع.</p></details>
+          <details class="faq-item"><summary>كيف أبدأ إذا لم أملك وقتاً كافياً؟<span class="plus"></span></summary><p>ابدأ بخمس دقائق يومياً. اختر مقالاً قصيراً أو تمريناً واحداً وطبّقه، والاستمرارية أهم من الكثافة.</p></details>
+          <details class="faq-item"><summary>هل تقدّمون استشارات فردية؟<span class="plus"></span></summary><p>حالياً نركّز على المحتوى التوعوي العام، ويمكنك التواصل معنا عبر نموذج الاتصال للاستفسارات.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="section-label">◈ تواصل معنا</span>
+          <h2>خلينا نسمع <span class="gradient-text">منك.</span></h2>
+          <p>أرسل لنا فكرة، سؤالاً، أو اقتراحاً لمقال تودّ قراءته. نقرأ كل رسالة ونردّ عليها.</p>
+          <div class="contact-items">
+            <div><span>✉</span><div><small>البريد الإلكتروني</small><b dir="ltr">hello@baitikperson.com</b></div></div>
+            <div><span>◷</span><div><small>وقت الرد</small><b>خلال ٢٤ ساعة</b></div></div>
+          </div>
+        </div>
+        <form id="contactForm" class="contact-form reveal" novalidate>
+          <div class="field-row">
+            <div class="field"><label for="name">الاسم</label><input id="name" name="name" type="text" placeholder="اسمك الكريم" required></div>
+            <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" placeholder="example@email.com" required dir="ltr"></div>
+          </div>
+          <div class="field"><label for="subject">الموضوع</label><input id="subject" name="subject" type="text" placeholder="عن ماذا تريد الحديث؟" required></div>
+          <div class="field"><label for="message">رسالتك</label><textarea id="message" name="message" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea></div>
+          <button class="btn btn-primary btn-block" type="submit">إرسال الرسالة <span aria-hidden="true">←</span></button>
+          <p class="form-note" id="contactNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4 42 14v20L24 44 6 34V14L24 4Z" stroke="currentColor" stroke-width="2.4"/><path d="M24 13 34 19v10l-10 6-10-6V19l10-6Z" fill="currentColor" opacity=".85"/><circle cx="24" cy="24" r="3.2" fill="#0b1220"/></svg></span><span class="brand-text">البتيك <b>بيرسون</b></span></a>
+        <p>منصة عربية توعوية تساعدك على بناء نسخة أوعى وأهدأ من نفسك، خطوة بخطوة.</p>
+      </div>
+      <div><h4>روابط سريعة</h4><a href="#about">من نحن</a><a href="#pillars">المحاور</a><a href="#articles">المقالات</a></div>
+      <div><h4>استكشف</h4><a href="#journey">رحلتك</a><a href="#faq">الأسئلة الشائعة</a><a href="#contact">تواصل معنا</a></div>
+      <div><h4>تابعنا</h4><a href="#contact">إنستغرام</a><a href="#contact">لينكدإن</a><a href="#contact">يوتيوب</a></div>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="year">2026</span> البتيك بيرسون. جميع الحقوق محفوظة.</p><p>صُنع بعناية للتوعية والتغيير الإيجابي ♡</p></div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+  <script>
+/* ============================================================
+   البتيك بيرسون — تفاعلات الموقع
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- mobile menu ---------- */
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('mainNav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+    });
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ---------- scroll reveal ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach((el) => observer.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('visible'));
+  }
+
+  /* ---------- stats counter ---------- */
+  const counters = document.querySelectorAll('[data-count]');
+  const formatNumber = (n) => n.toLocaleString('ar-EG');
+  const runCounter = (el) => {
+    const target = Number(el.dataset.count);
+    const duration = 1400;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = formatNumber(Math.round(target * eased));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window && counters.length) {
+    const counterObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          runCounter(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => counterObserver.observe(el));
+  } else {
+    counters.forEach((el) => { el.textContent = formatNumber(Number(el.dataset.count)); });
+  }
+
+  /* ---------- back to top ---------- */
+  const toTop = document.getElementById('toTop');
+  if (toTop) {
+    const onScroll = () => toTop.classList.toggle('show', window.scrollY > 500);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  /* ---------- year ---------- */
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  /* ---------- helpers ---------- */
+  const setNote = (el, message, isError = false) => {
+    if (!el) return;
+    el.textContent = message;
+    el.classList.toggle('error', isError);
+  };
+  const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+
+  /* ---------- newsletter ---------- */
+  const newsletterForm = document.getElementById('newsletterForm');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = document.getElementById('newsletterEmail');
+      const note = document.getElementById('newsletterNote');
+      if (!isValidEmail(input.value)) {
+        setNote(note, 'يرجى إدخال بريد إلكتروني صحيح.', true);
+        input.focus();
+        return;
+      }
+      setNote(note, 'تم اشتراكك بنجاح! سنرسل لك أحدث المقالات قريباً ✦');
+      newsletterForm.reset();
+    });
+  }
+
+  /* ---------- contact form ---------- */
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const note = document.getElementById('contactNote');
+      const fields = ['name', 'email', 'subject', 'message'].map((id) => document.getElementById(id));
+      fields.forEach((field) => field.classList.remove('invalid'));
+
+      let firstInvalid = null;
+      fields.forEach((field) => {
+        const value = field.value.trim();
+        const invalid = !value || (field.type === 'email' && !isValidEmail(value));
+        if (invalid) {
+          field.classList.add('invalid');
+          if (!firstInvalid) firstInvalid = field;
+        }
+      });
+
+      if (firstInvalid) {
+        setNote(note, 'يرجى تعبئة الحقول المطلوبة بشكل صحيح.', true);
+        firstInvalid.focus();
+        return;
+      }
+      setNote(note, 'تم إرسال رسالتك بنجاح، سنرد عليك خلال ٢٤ ساعة ✦');
+      contactForm.reset();
+    });
+
+    contactForm.querySelectorAll('input,textarea').forEach((field) => {
+      field.addEventListener('input', () => field.classList.remove('invalid'));
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
